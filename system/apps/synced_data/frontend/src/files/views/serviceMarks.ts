@@ -1,0 +1,1 @@
+export { serviceMarkUrl } from "../../serviceMarks";

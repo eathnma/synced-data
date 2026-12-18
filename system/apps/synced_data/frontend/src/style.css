@@ -1,0 +1,27 @@
+@import "tailwindcss" source(none);
+/* The design system shared with every other frontend of the workspace (system/libs/workspace_ui), as Files uses it. */
+@import "@imbue/workspace-ui/src/base.css";
+@source "./**/*.ts";
+
+/* Switching a connection between Settings and Data fades the new page in with a small rise, so the change
+   reads as one page giving way to the next rather than a jump. Nothing moves for someone who asked for less motion. */
+@keyframes sd-page-in {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.sd-page-in {
+  animation: sd-page-in var(--dur-slow, 200ms) cubic-bezier(0.2, 0, 0, 1) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sd-page-in {
+    animation: none;
+  }
+}
